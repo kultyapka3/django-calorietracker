@@ -1,0 +1,211 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #121212;
+    color: #e0e0e0;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background-color: #1e1e1e;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #00bcd4;
+    text-decoration: none;
+}
+
+.progress-container {
+    max-width: 800px;
+    margin: 0 auto 40px;
+    text-align: center;
+}
+
+.progress-label {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    color: #bbbbbb;
+}
+
+.progress {
+    height: 20px;
+    background-color: #1e1e1e;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #00bcd4, #0097a7);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 8px;
+    font-size: 0.8rem;
+    color: white;
+}
+
+.content-wrapper {
+    display: flex;
+    gap: 30px;
+    margin: 0 auto;
+    max-width: 1200px;
+    padding: 0 20px;
+    align-items: flex-start;
+}
+
+.section-title {
+    color: #00bcd4;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.table-container {
+    flex: 1;
+    min-width: 500px;
+    background-color: #1e1e1e;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+.table-container table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table-container th, .table-container td {
+    padding: 14px 16px;
+    text-align: center;
+}
+
+.table-container th {
+    background-color: #00bcd4;
+    color: #121212;
+    font-weight: 600;
+}
+
+.table-container tr:nth-child(even) {
+    background-color: #242424;
+}
+
+.table-container tr:hover {
+    background-color: #2a2a2a;
+}
+
+.empty-message {
+    text-align: center;
+    color: #888;
+    font-style: italic;
+    padding: 20px;
+}
+
+.form-add {
+    padding: 20px;
+    background-color: #242424;
+    border-bottom: 1px solid #333;
+}
+
+.form-add select,
+.form-add button {
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.form-add select {
+    flex: 1;
+    background-color: #1e1e1e;
+    color: #e0e0e0;
+    outline: none;
+}
+
+.form-add button {
+    background-color: #00bcd4;
+    color: #121212;
+    font-weight: 600;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+.form-add button:hover {
+    background-color: #0097a7;
+}
+
+.chart-container {
+    width: 450px;
+    height: 480px;
+    background-color: #1e1e1e;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.chart-container h3 {
+    color: #00bcd4;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.chart-container canvas {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none;
+}
+
+.btn-delete {
+    background-color: #f44336;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+}
+
+.btn-delete:hover {
+    background-color: #d32f2f;
+}
+
+@media (max-width: 900px) {
+    .content-wrapper {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .chart-container {
+        width: 100%;
+        max-width: 500px;
+        margin: 0 auto;
+        height: 400px;
+    }
+
+    .table-container {
+        min-width: auto;
+    }
+}

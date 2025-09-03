@@ -1,0 +1,138 @@
+<!doctype html>
+{% load static %}
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CalorieTracker</title>
+    <link rel="stylesheet" href="{% static 'styles/main.css' %}">
+</head>
+<body>
+    <div class="navbar">
+        <span class="navbar-brand">CalorieTracker</span>
+        <a href="{% url 'home' %}" class="navbar-brand">Главная</a>
+    </div>
+
+    <div class="progress-container">
+        <div class="progress-label">Цель: 2000 кКал</div>
+        <div class="progress">
+                <div class="progress-bar" style="width: {{ calorie_percentage|floatformat:'0' }}%;">
+                    {{ total_calories }} / 2000
+                </div>
+        </div>
+    </div>
+
+    <div class="content-wrapper">
+        <div class="table-container">
+            <h3 class="section-title">Сегодняшние продукты</h3>
+            <form method="POST" class="form-add">
+                {% csrf_token %}
+                <select name="food_consumed" required>
+                    <option value="" disabled selected>Выберите продукт</option>
+                    {% for food in foods %}
+                        <option value="{{ food.name }}">{{ food.name }}</option>
+                    {% endfor %}
+                </select>
+                <button type="submit">Добавить</button>
+            </form>
+
+            {% if consumed_food %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Продукт</th>
+                            <th>Углеводы (г)</th>
+                            <th>Белки (г)</th>
+                            <th>Жиры (г)</th>
+                            <th>Калории</th>
+                            <th>Удалить</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for c in consumed_food %}
+                        <tr>
+                            <td>{{ c.food_consumed.name }}</td>
+                            <td>{{ c.food_consumed.carbs|floatformat:"0" }}</td>
+                            <td>{{ c.food_consumed.protein|floatformat:"0" }}</td>
+                            <td>{{ c.food_consumed.fats|floatformat:"0" }}</td>
+                            <td>{{ c.food_consumed.calories }}</td>
+                            <td>
+                                <form method="POST" action="{% url 'delete' c.id %}" style="display:inline;">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn-delete" onclick="return confirm('Удалить?')">X</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+
+                        <tr style="background:#00bcd4;color:#121212;font-weight:bold;">
+                            <td>Итого</td>
+                            <td>{{ total_carbs }}</td>
+                            <td>{{ total_protein }}</td>
+                            <td>{{ total_fats }}</td>
+                            <td>{{ total_calories }}</td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            {% else %}
+                <p class="empty-message">Вы ещё ничего не съели сегодня.</p>
+            {% endif %}
+        </div>
+
+        <div class="chart-container">
+            <h3 class="section-title">Макросы</h3>
+            <canvas id="myChart"></canvas>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const totalCarbs = {{ total_carbs|default:0 }};
+            const totalProtein = {{ total_protein|default:0 }};
+            const totalFats = {{ total_fats|default:0 }};
+            const total = totalCarbs + totalProtein + totalFats;
+
+            if (total === 0) return;
+
+            const carbsP = Math.round((totalCarbs / total) * 100);
+            const proteinP = Math.round((totalProtein / total) * 100);
+            const fatsP = Math.round((totalFats / total) * 100);
+
+            const ctx = document.getElementById('myChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                 data: {
+                    labels: [`Углеводы ${carbsP}%`, `Белки ${proteinP}%`, `Жиры ${fatsP}%`],
+                    datasets: [{
+                        data: [carbsP, proteinP, fatsP],
+                        backgroundColor: ['#00bcd4', '#ff9800', '#e91e63'],
+                        borderWidth: 1,
+                        cutout: '60%'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    aspectRatio: 1,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                color: '#e0e0e0',
+                                font: { size: 12 }
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: '#1e1e1e',
+                            bodyColor: '#e0e0e0',
+                            titleColor: '#00bcd4'
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
