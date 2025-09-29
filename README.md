@@ -3,6 +3,9 @@
 A simple and elegant calorie tracking web application built with **Django**, allowing users to monitor their daily food 
 intake, track macronutrients (carbs, protein, fats), and visualize progress toward a daily calorie goal.
 
+### Main Page
+![Main](screenshots/main_page.png)
+
 ---
 
 ## Features
